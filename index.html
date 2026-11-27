@@ -5,160 +5,636 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MASTER-BROWSER</title>
-<style>
-* { box-sizing: border-box; }
 
-body {
-  margin: 0;
-  background: #111318;
-  color: white;
-  font-family: Arial, sans-serif;
+<style>
+:root {
+  --bg:#0b0c12;
+  --panel:#141621;
+  --panel2:#1c2030;
+  --border:#292d40;
+  --accent:#8b5cf6;
+  --text:#f4f3fa;
+  --muted:#9295a8;
 }
 
-header {
-  height: 65px;
-  background: #1b1e25;
-  display: flex;
-  align-items: center;
-  padding: 0 20px;
-  gap: 15px;
-  border-bottom: 1px solid #30343e;
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+}
+
+button,input {
+  font:inherit;
+}
+
+button {
+  cursor:pointer;
+  color:var(--text);
+  background:var(--panel2);
+  border:1px solid var(--border);
+  border-radius:9px;
+  padding:9px 13px;
+}
+
+button:hover {
+  border-color:var(--accent);
+}
+
+.top {
+  height:58px;
+  display:flex;
+  align-items:center;
+  padding:0 16px;
+  gap:15px;
+  background:var(--panel);
+  border-bottom:1px solid var(--border);
 }
 
 .logo {
-  font-size: 19px;
-  font-weight: bold;
-  letter-spacing: 1px;
-  white-space: nowrap;
+  font-size:17px;
+  font-weight:bold;
+  letter-spacing:1px;
+  white-space:nowrap;
 }
 
-.logo span { color: #777dff; }
+.logo span { color:var(--accent); }
 
-.address-bar {
-  display: flex;
-  flex: 1;
-  gap: 8px;
+.tabs {
+  display:flex;
+  gap:6px;
+  padding:9px 12px 0;
+  background:var(--panel);
+  overflow-x:auto;
 }
 
-input {
-  flex: 1;
-  min-width: 0;
-  background: #292d36;
-  color: white;
-  border: 1px solid #414653;
-  border-radius: 9px;
-  padding: 12px;
-  outline: none;
-  font-size: 14px;
+.tab {
+  min-width:120px;
+  max-width:190px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:10px;
+  border-radius:9px 9px 0 0;
+  background:#10121b;
+  color:var(--muted);
+  cursor:pointer;
+  white-space:nowrap;
+  border:1px solid transparent;
 }
 
-input:focus { border-color: #777dff; }
-
-button {
-  background: #303541;
-  color: white;
-  border: none;
-  border-radius: 8px;
-  padding: 10px 14px;
-  cursor: pointer;
+.tab.active {
+  background:var(--bg);
+  color:white;
+  border-color:var(--border);
+  border-bottom-color:var(--bg);
 }
 
-button:hover { background: #454c5c; }
-
-#go { background: #686cff; }
-
-main {
-  height: calc(100vh - 65px);
-  display: flex;
-  flex-direction: column;
+.tab-name {
+  overflow:hidden;
+  text-overflow:ellipsis;
+  flex:1;
 }
 
-#message {
-  margin: auto;
-  text-align: center;
-  padding: 20px;
-  color: #a7aab5;
+.close {
+  background:transparent;
+  border:0;
+  padding:2px 5px;
 }
 
-#message h1 {
-  color: white;
-  font-size: 34px;
+.toolbar {
+  display:flex;
+  align-items:center;
+  gap:7px;
+  padding:11px 14px;
+  background:var(--bg);
+  border-bottom:1px solid var(--border);
 }
+
+.address {
+  flex:1;
+  min-width:0;
+  display:flex;
+  background:var(--panel2);
+  border:1px solid var(--border);
+  border-radius:11px;
+  overflow:hidden;
+}
+
+.address input {
+  width:100%;
+  min-width:0;
+  background:transparent;
+  border:0;
+  outline:none;
+  color:white;
+  padding:12px;
+}
+
+.go {
+  background:var(--accent);
+  border:0;
+  margin:4px;
+}
+
+.workspace {
+  height:calc(100vh - 151px);
+  min-height:350px;
+  position:relative;
+}
+
+.home {
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:25px;
+  overflow:auto;
+}
+
+.home-content {
+  width:min(650px,100%);
+  text-align:center;
+}
+
+.brand {
+  font-size:clamp(34px,6vw,55px);
+  font-weight:bold;
+  letter-spacing:2px;
+  margin-bottom:8px;
+}
+
+.brand span { color:var(--accent); }
+
+.subtitle {
+  color:var(--muted);
+  margin-bottom:32px;
+}
+
+.search {
+  display:flex;
+  gap:8px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:7px;
+}
+
+.search input {
+  flex:1;
+  min-width:0;
+  padding:12px;
+  color:white;
+  background:transparent;
+  border:0;
+  outline:none;
+}
+
+.search button {
+  background:var(--accent);
+  border:0;
+}
+
+.shortcuts {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:12px;
+  margin-top:27px;
+}
+
+.shortcut {
+  width:105px;
+  padding:16px 8px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:12px;
+  cursor:pointer;
+}
+
+.shortcut:hover {
+  border-color:var(--accent);
+  transform:translateY(-2px);
+}
+
+.shortcut div {
+  font-size:23px;
+  margin-bottom:9px;
+}
+
+.shortcut small { color:var(--muted); }
 
 iframe {
-  width: 100%;
-  flex: 1;
-  border: none;
-  background: white;
-  display: none;
+  width:100%;
+  height:100%;
+  border:0;
+  background:white;
+  display:none;
 }
 
-@media(max-width: 550px) {
-  header { padding: 0 8px; gap: 7px; }
-  .logo { font-size: 14px; }
-  button { padding: 10px; }
+.panel {
+  position:fixed;
+  z-index:10;
+  top:65px;
+  right:12px;
+  width:min(340px,calc(100% - 24px));
+  max-height:75vh;
+  overflow:auto;
+  padding:18px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:14px;
+  box-shadow:0 15px 50px #0008;
+  display:none;
+}
+
+.panel h2 { margin-top:0; }
+
+.panel-item {
+  padding:11px 0;
+  border-bottom:1px solid var(--border);
+  overflow-wrap:anywhere;
+}
+
+.panel-item button {
+  margin-left:5px;
+}
+
+.panel input {
+  width:100%;
+  padding:11px;
+  margin:8px 0;
+  color:white;
+  background:var(--panel2);
+  border:1px solid var(--border);
+  border-radius:8px;
+}
+
+.empty { color:var(--muted); }
+
+@media(max-width:600px) {
+  .top { padding:0 9px; gap:8px; }
+  .logo { font-size:14px; }
+  .toolbar { padding:8px; gap:4px; }
+  .toolbar button { padding:9px; }
+  .workspace { height:calc(100vh - 145px); }
 }
 </style>
 </head>
+
 <body>
 
-<header>
+<header class="top">
   <div class="logo">MASTER<span>-BROWSER</span></div>
-
-  <button onclick="back()">←</button>
-  <button onclick="forward()">→</button>
-  <button onclick="reload()">↻</button>
-
-  <div class="address-bar">
-    <input id="url" placeholder="Rechercher ou saisir une adresse web..."
-    onkeydown="if(event.key==='Enter') go()">
-    <button id="go" onclick="go()">Aller</button>
-  </div>
+  <div style="flex:1"></div>
+  <button onclick="showPanel('favorites')">☆</button>
+  <button onclick="showPanel('history')">◷</button>
+  <button onclick="showPanel('settings')">⚙</button>
 </header>
 
-<main>
-  <div id="message">
-    <h1>MASTER-BROWSER</h1>
-    <p>Votre navigateur, votre univers.</p>
-    <p>Entrez une adresse web pour commencer.</p>
+<div class="tabs" id="tabs"></div>
+
+<div class="toolbar">
+  <button onclick="navigateHistory(-1)" title="Précédent">←</button>
+  <button onclick="navigateHistory(1)" title="Suivant">→</button>
+  <button onclick="reloadPage()" title="Actualiser">↻</button>
+  <button onclick="goHome()" title="Accueil">⌂</button>
+
+  <div class="address">
+    <input id="url" placeholder="Rechercher ou saisir une adresse..."
+    onkeydown="if(event.key==='Enter') navigate(this.value)">
+    <button class="go" onclick="navigate(document.getElementById('url').value)">Aller</button>
   </div>
 
-  <iframe id="browser"></iframe>
+  <button onclick="addFavorite()" title="Ajouter aux favoris">☆</button>
+  <button onclick="newTab()" title="Nouvel onglet">+</button>
+</div>
+
+<main class="workspace">
+  <section class="home" id="home">
+    <div class="home-content">
+      <div class="brand">MASTER<span>-BROWSER</span></div>
+      <p class="subtitle">Votre navigateur. Votre univers.</p>
+
+      <div class="search">
+        <input id="search" placeholder="Que recherchez-vous ?"
+        onkeydown="if(event.key==='Enter') navigate(this.value)">
+        <button onclick="navigate(document.getElementById('search').value)">Rechercher</button>
+      </div>
+
+      <div class="shortcuts">
+        <div class="shortcut" onclick="navigate('https://www.wikipedia.org')">
+          <div>📚</div><small>Wikipedia</small>
+        </div>
+        <div class="shortcut" onclick="navigate('https://www.youtube.com')">
+          <div>▶️</div><small>YouTube</small>
+        </div>
+        <div class="shortcut" onclick="navigate('https://www.github.com')">
+          <div>🐙</div><small>GitHub</small>
+        </div>
+        <div class="shortcut" onclick="navigate('https://www.google.com')">
+          <div>🔎</div><small>Google</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <iframe id="browser" title="Page web"></iframe>
 </main>
 
+<div class="panel" id="panel">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <h2 id="panel-title">Menu</h2>
+    <button onclick="closePanel()">✕</button>
+  </div>
+  <div id="panel-content"></div>
+</div>
+
 <script>
-const frame = document.getElementById("browser");
-const input = document.getElementById("url");
-const message = document.getElementById("message");
+const $ = id => document.getElementById(id);
 
-function go() {
-  let value = input.value.trim();
-  if (!value) return;
+let tabs = [];
+let active = 0;
 
-  if (!value.includes(".") && !value.startsWith("http")) {
-    value = "https://www.google.com/search?q=" +
-      encodeURIComponent(value);
-  } else if (!value.startsWith("http://") &&
-             !value.startsWith("https://")) {
-    value = "https://" + value;
+function saveData() {
+  localStorage.setItem("mb-tabs", JSON.stringify(tabs));
+  localStorage.setItem("mb-favorites", JSON.stringify(favorites));
+  localStorage.setItem("mb-history", JSON.stringify(historyList));
+}
+
+let favorites = JSON.parse(localStorage.getItem("mb-favorites") || "[]");
+let historyList = JSON.parse(localStorage.getItem("mb-history") || "[]");
+
+function newTab() {
+  tabs.push({
+    title:"Nouvel onglet",
+    url:"",
+    history:[],
+    index:-1
+  });
+  active = tabs.length - 1;
+  render();
+}
+
+function render() {
+  $("tabs").innerHTML = "";
+
+  tabs.forEach((tab,i) => {
+    const element = document.createElement("div");
+    element.className = "tab" + (i===active ? " active" : "");
+
+    const name = document.createElement("span");
+    name.className = "tab-name";
+    name.textContent = tab.title;
+
+    const close = document.createElement("button");
+    close.className = "close";
+    close.textContent = "×";
+    close.onclick = e => {
+      e.stopPropagation();
+      closeTab(i);
+    };
+
+    element.append(name,close);
+    element.onclick = () => {
+      active=i;
+      render();
+    };
+    $("tabs").append(element);
+  });
+
+  displayPage();
+}
+
+function closeTab(i) {
+  tabs.splice(i,1);
+
+  if(!tabs.length) {
+    newTab();
+    return;
   }
 
-  frame.src = value;
-  frame.style.display = "block";
-  message.style.display = "none";
+  if(active>=tabs.length) active=tabs.length-1;
+  else if(i<active) active--;
+
+  render();
 }
 
-function back() {
-  try { frame.contentWindow.history.back(); } catch(e) {}
+function displayPage() {
+  const tab = tabs[active];
+
+  $("url").value = tab.url;
+  $("home").style.display = tab.url ? "none" : "flex";
+  $("browser").style.display = tab.url ? "block" : "none";
+
+  if(tab.url && $("browser").src !== tab.url) {
+    $("browser").src = tab.url;
+  }
 }
 
-function forward() {
-  try { frame.contentWindow.history.forward(); } catch(e) {}
+function normalize(value) {
+  value=value.trim();
+  if(!value) return "";
+
+  if(/^https?:\/\//i.test(value)) return value;
+
+  if(value.includes(".") && !value.includes(" ")) {
+    return "https://" + value;
+  }
+
+  return "https://www.google.com/search?q=" +
+    encodeURIComponent(value);
 }
 
-function reload() {
-  try { frame.contentWindow.location.reload(); } catch(e) {}
+function navigate(value) {
+  const url=normalize(value);
+  if(!url) return;
+
+  const tab=tabs[active];
+
+  tab.history=tab.history.slice(0,tab.index+1);
+  tab.history.push(url);
+  tab.index=tab.history.length-1;
+  tab.url=url;
+
+  try {
+    tab.title=new URL(url).hostname;
+  } catch(e) {
+    tab.title="Page web";
+  }
+
+  historyList.unshift({
+    url:url,
+    date:new Date().toLocaleString()
+  });
+
+  historyList=historyList.slice(0,100);
+
+  closePanel();
+  saveData();
+  render();
 }
+
+function navigateHistory(direction) {
+  const tab=tabs[active];
+  const next=tab.index+direction;
+
+  if(next<0 || next>=tab.history.length) return;
+
+  tab.index=next;
+  tab.url=tab.history[next];
+
+  saveData();
+  render();
+}
+
+function reloadPage() {
+  const frame=$("browser");
+  if(tabs[active].url) {
+    frame.src=tabs[active].url;
+  }
+}
+
+function goHome() {
+  tabs[active].url="";
+  tabs[active].title="Nouvel onglet";
+  saveData();
+  render();
+}
+
+function addFavorite() {
+  const url=tabs[active].url;
+  if(!url) return;
+
+  if(favorites.some(f=>f.url===url)) return;
+
+  favorites.push({
+    title:tabs[active].title,
+    url:url
+  });
+
+  saveData();
+  alert("Ajouté aux favoris !");
+}
+
+function showPanel(type) {
+  const panel=$("panel");
+  const content=$("panel-content");
+
+  panel.style.display="block";
+  content.innerHTML="";
+
+  if(type==="favorites") {
+    $("panel-title").textContent="☆ Favoris";
+
+    if(!favorites.length) {
+      content.innerHTML='<p class="empty">Aucun favori enregistré.</p>';
+    }
+
+    favorites.forEach((item,i)=>{
+      const row=document.createElement("div");
+      row.className="panel-item";
+
+      const name=document.createElement("strong");
+      name.textContent=item.title;
+
+      const open=document.createElement("button");
+      open.textContent="Ouvrir";
+      open.onclick=()=>navigate(item.url);
+
+      const remove=document.createElement("button");
+      remove.textContent="×";
+      remove.onclick=()=>{
+        favorites.splice(i,1);
+        saveData();
+        showPanel("favorites");
+      };
+
+      row.append(name,document.createElement("br"),open,remove);
+      content.append(row);
+    });
+  }
+
+  if(type==="history") {
+    $("panel-title").textContent="◷ Historique";
+
+    if(!historyList.length) {
+      content.innerHTML='<p class="empty">Aucune navigation enregistrée.</p>';
+    }
+
+    historyList.forEach(item=>{
+      const row=document.createElement("div");
+      row.className="panel-item";
+
+      const name=document.createElement("div");
+      name.textContent=item.url;
+
+      const date=document.createElement("small");
+      date.className="empty";
+      date.textContent=item.date;
+
+      const open=document.createElement("button");
+      open.textContent="Ouvrir";
+      open.onclick=()=>navigate(item.url);
+
+      row.append(name,date,document.createElement("br"),open);
+      content.append(row);
+    });
+
+    const clear=document.createElement("button");
+    clear.textContent="Effacer l'historique";
+    clear.onclick=()=>{
+      historyList=[];
+      saveData();
+      showPanel("history");
+    };
+    content.prepend(clear);
+  }
+
+  if(type==="settings") {
+    $("panel-title").textContent="⚙ Paramètres";
+
+    content.innerHTML=`
+      <p>Couleur de l'interface</p>
+      <button onclick="changeColor('#8b5cf6')">Violet</button>
+      <button onclick="changeColor('#3b82f6')">Bleu</button>
+      <button onclick="changeColor('#06b6d4')">Cyan</button>
+      <button onclick="changeColor('#ec4899')">Rose</button>
+      <p style="margin-top:22px">À propos</p>
+      <p class="empty">MASTER-BROWSER<br>Version 2.0</p>
+      <p class="empty">Les données locales sont enregistrées sur cet appareil.</p>
+    `;
+  }
+}
+
+function changeColor(color) {
+  document.documentElement.style.setProperty("--accent",color);
+  localStorage.setItem("mb-color",color);
+}
+
+function closePanel() {
+  $("panel").style.display="none";
+}
+
+const savedColor=localStorage.getItem("mb-color");
+if(savedColor) changeColor(savedColor);
+
+const savedTabs=JSON.parse(localStorage.getItem("mb-tabs") || "null");
+
+if(savedTabs && savedTabs.length) {
+  tabs=savedTabs;
+} else {
+  tabs=[{
+    title:"Nouvel onglet",
+    url:"",
+    history:[],
+    index:-1
+  }];
+}
+
+render();
 </script>
 
 </body>
